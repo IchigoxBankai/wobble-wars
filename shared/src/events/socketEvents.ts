@@ -1,0 +1,33 @@
+export const SOCKET_EVENTS = {
+  // Client -> Server
+  CREATE_ROOM: 'create_room',
+  JOIN_ROOM: 'join_room',
+  LEAVE_ROOM: 'leave_room',
+  PLAYER_READY: 'player_ready',
+  SELECT_COLOR: 'select_color',
+  START_MATCH: 'start_match',
+  PLAYER_INPUT: 'player_input',
+  DASH_CHARGE: 'dash_charge',
+  DASH_RELEASE: 'dash_release',
+  REQUEST_REMATCH: 'request_rematch',
+  RETURN_TO_LOBBY: 'return_to_lobby',
+  REQUEST_STATE: 'request_state',
+
+  // Server -> Client
+  ROOM_CREATED: 'room_created',
+  ROOM_JOINED: 'room_joined',
+  ROOM_UPDATED: 'room_updated',
+  PLAYER_JOINED: 'player_joined',
+  PLAYER_LEFT: 'player_left',
+  COUNTDOWN_STARTED: 'countdown_started',
+  MATCH_STARTED: 'match_started',
+  GAME_SNAPSHOT: 'game_snapshot',
+  PLAYER_ELIMINATED: 'player_eliminated',
+  EVENT_WARNING: 'event_warning',
+  EVENT_STARTED: 'event_started',
+  EVENT_ENDED: 'event_ended',
+  MATCH_FINISHED: 'match_finished',
+  REMATCH_STARTED: 'rematch_started',
+  RETURNED_TO_LOBBY: 'returned_to_lobby',
+  CONNECTION_ERROR: 'connection_error',
+} as const;
