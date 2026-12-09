@@ -10,10 +10,12 @@ import { attachSocketServer } from './networking/SocketServer.js';
 export async function createAppServer() {
   await RAPIER.init();
 
+  const corsOrigin = config.clientOrigins.includes('*') ? true : config.clientOrigins;
+
   const app = express();
   app.use(
     cors({
-      origin: config.clientOrigins,
+      origin: corsOrigin,
       credentials: true,
     })
   );
@@ -32,7 +34,7 @@ export async function createAppServer() {
   const server = http.createServer(app);
   const io = new Server(server, {
     cors: {
-      origin: config.clientOrigins,
+      origin: corsOrigin,
       credentials: true,
     },
     transports: ['websocket', 'polling'],

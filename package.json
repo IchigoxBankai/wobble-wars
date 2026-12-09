@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Wobble Wars — 3D Isometric Multiplayer Physics Party Game",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "workspaces": [
     "shared",
     "server",

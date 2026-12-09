@@ -246,13 +246,6 @@ describe('PhysicsWorld & MatchManager', () => {
     const physics = new PhysicsWorld();
     physics.spawnPlayers(['p1', 'p2']);
 
-    // Spawn 3 random powerups on the platform
-    for (let i = 0; i < 3; i++) {
-      const pwr = physics.spawnRandomPowerup();
-      expect(pwr).not.toBeNull();
-      expect(Math.hypot(pwr!.x, pwr!.z)).toBeLessThan(GAME_CONFIG.ARENA_INITIAL_RADIUS);
-    }
-
     const p1 = physics.getPlayerBody('p1')!;
     const p2 = physics.getPlayerBody('p2')!;
 
@@ -268,6 +261,13 @@ describe('PhysicsWorld & MatchManager', () => {
     }
     // Giant p1 pushes normal p2 backward in +X
     expect(p2.body.translation().x).toBeGreaterThan(0.8);
+
+    // Spawn 3 random powerups on the platform and verify safe bounds
+    for (let i = 0; i < 3; i++) {
+      const pwr = physics.spawnRandomPowerup();
+      expect(pwr).not.toBeNull();
+      expect(Math.hypot(pwr!.x, pwr!.z)).toBeLessThan(GAME_CONFIG.ARENA_INITIAL_RADIUS);
+    }
 
     // 2. TINY shrinks collider, boosts speed, and restores cleanly on expiry without clipping floor
     physics.applyPowerupToPlayer('p1', 'TINY', 2000);
